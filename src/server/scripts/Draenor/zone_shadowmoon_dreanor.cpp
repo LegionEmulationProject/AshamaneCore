@@ -635,18 +635,6 @@ public:
 	{
 		npc_baros_pre_garrisonAI(Creature* creature) : ScriptedAI(creature) { }
 
-        bool OnGossipHello(Player* player, Creature* creature)
-        {
-            if (creature->IsQuestGiver())
-                player->PrepareQuestMenu(creature->GetGUID());
-
-            if (player->GetQuestStatus(QUEST_ESTABLISH_YOUR_GARRISON) == QUEST_STATUS_INCOMPLETE)
-                AddGossipItemFor(player, 60002, 1, 0, 0);
-
-            SendGossipMenuFor(player, player->GetGossipTextId(creature), creature->GetGUID());
-            return true;
-        }
-
         bool OnGossipSelect(Player* player, Creature* /*creature*/, uint32 /*sender*/, uint32 /*action*/)
         {
             Garrison* garrison = player->GetGarrison(GARRISON_TYPE_GARRISON);
