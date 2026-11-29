@@ -1,0 +1,1 @@
+UPDATE `creature_template` SET `gossip_menu_id`=16871 WHERE `entry`=79243;
