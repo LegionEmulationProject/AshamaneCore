@@ -18,6 +18,18 @@
 
 #include "ScriptMgr.h"
 
+enum RogueHallQuests
+{
+    QUEST_CALL_OF_THE_UNCROWNED = 40832,
+    QUEST_THE_FINAL_SHADOW = 40839,
+    QUEST_A_WORTHY_BLADE = 40840,
+};
+
+enum RogueHallPlayerChoice
+{
+    PLAYER_CHOICE_ROGE_SELECTION = 262,
+};
+
 void AddSC_class_hall_rogue()
 {
 }
