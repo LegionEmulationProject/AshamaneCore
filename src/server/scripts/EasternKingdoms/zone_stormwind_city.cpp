@@ -19,6 +19,29 @@
 #include "Player.h"
 #include "LFGMgr.h"
 
+enum TheJadeForest
+{
+   QUEST_JADE_FOREST                   = 49556, 
+   QUEST_THE_KINGS_COMMAND             = 29547,
+   SPELL_MOP_ALLIANCE_INTRO_MOVIE_PLAY = 130805,
+};
+
+// AT_ID: 7045
+class at_stormwind_keep_kings_command : public AreaTriggerScript
+{
+public:
+    at_stormwind_keep_kings_command() : AreaTriggerScript("at_stormwind_keep_kings_command") { }
+
+    bool OnTrigger(Player* player, const AreaTriggerEntry* /*areaTrigger*/, bool /*entered*/) override
+    {
+        if (player->GetQuestStatus(QUEST_JADE_FOREST) == QUEST_STATUS_INCOMPLETE)
+            player->CastSpell(player, SPELL_MOP_ALLIANCE_INTRO_MOVIE_PLAY, true);
+        if (player->GetQuestStatus(QUEST_THE_KINGS_COMMAND) == QUEST_STATUS_INCOMPLETE)
+            player->CastSpell(player, SPELL_MOP_ALLIANCE_INTRO_MOVIE_PLAY, true);
+        return false;
+    };
+};
+
 enum BattleForBrokenshore
 {
    SPELL_LEAVE_FOR_BROKENSHORE_CLIENT_SCENE = 216356,
@@ -49,5 +72,8 @@ public:
 
 void AddSC_stormwind_city()
 {
+    // MoP
+    new at_stormwind_keep_kings_command();
+    // Legion
     new scene_battle_for_brokenshore_alliance();
 }
