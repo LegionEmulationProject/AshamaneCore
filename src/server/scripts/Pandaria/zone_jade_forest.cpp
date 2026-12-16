@@ -1,6 +1,7 @@
 /*
  * Copyright (C) 2017-2018 AshamaneProject <https://github.com/AshamaneProject>
  * Copyright (C) 2016 Firestorm Servers <https://firestorm-servers.com>
+ * Copyright (C) 2025-2026 LegionEmulationProject <https://github.com/LegionEmulationProject>
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -18,17 +19,43 @@
 #include "GameObject.h"
 #include "Player.h"
 #include "ObjectMgr.h"
+#include "ObjectAccessor.h"
 #include "MotionMaster.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
 #include "ScriptedEscortAI.h"
+#include "SpellInfo.h"
 #include "zone_jade_forest.h"
 
 #define REPUTATION_ORDER_OF_THE_CLOUD_SERPENT 1271
 #define GOSSIP_TEXT_I 12585
 #define GOSSIP_CHOICE_2 "Let's see which one of us is the better student. I challenge you to a duel !"
 #define GOSSIP_CHOICE_1 "Challenge the Patriarch."
+
+enum JadeForestQuests
+{
+	QUEST_THE_MISSION 		           = 29548,
+};
+
+enum JadeForestSpells
+{
+    SPELL_THE_MISSION_SCENE_JF         = 131057,
+};
+
+// AT_ID: 8514
+class at_the_mission_scene_jf : public AreaTriggerScript
+{
+public:
+    at_the_mission_scene_jf() : AreaTriggerScript("at_the_mission_scene_jf") { }
+
+    bool OnTrigger(Player* player, const AreaTriggerEntry* /*areaTrigger*/, bool /*entered*/) override
+    {
+        if (player->GetQuestStatus(QUEST_THE_MISSION) == QUEST_STATUS_INCOMPLETE)
+            player->CastSpell(player, SPELL_THE_MISSION_SCENE_JF, true);
+        return false;
+    };
+};
 
 // Shadow of Doubt - 57389
 class mob_shadow_of_doubt : public CreatureScript
@@ -2753,6 +2780,7 @@ class mob_chi_ji_student : public CreatureScript
 
 void AddSC_jade_forest()
 {
+    new at_the_mission_scene_jf();
     // Rare mobs
     new mob_kor_nas_nightsavage();
     new mob_krax_ik();
