@@ -20,8 +20,8 @@
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
 #include "ScriptedEscortAI.h"
-#include "krasarang_wilds.h"
 #include "SpellScript.h"
+#include "zone_krasarang_wilds.h"
 
 #define CHECK_STATUS(a) (player->GetQuestStatus(a) == QUEST_STATUS_INCOMPLETE)
 #define GOSSIP_CHOICE_1 "Let's fight !"

@@ -20,7 +20,7 @@
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
 #include "ScriptedEscortAI.h"
-#include "townlong_steppes.h"
+#include "zone_townlong_steppes.h"
 
 // Kah'tir - 50355
 class mob_kah_tir : public CreatureScript

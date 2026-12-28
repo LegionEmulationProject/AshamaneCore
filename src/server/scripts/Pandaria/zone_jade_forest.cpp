@@ -16,7 +16,10 @@
  * You should have received a copy of the GNU General Public License along
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
+
+#include "Creature.h"
 #include "GameObject.h"
+#include "EventMap.h"
 #include "Player.h"
 #include "ObjectMgr.h"
 #include "ObjectAccessor.h"
@@ -32,6 +35,11 @@
 #define GOSSIP_TEXT_I 12585
 #define GOSSIP_CHOICE_2 "Let's see which one of us is the better student. I challenge you to a duel !"
 #define GOSSIP_CHOICE_1 "Challenge the Patriarch."
+
+enum JadeForestEvents
+{
+    EVENT_MOVE_AND_DESPAWN,
+};
 
 enum JadeForestNPCs
 {
@@ -51,6 +59,13 @@ enum JadeForestQuests
 enum JadeForestSpells
 {
     SPELL_THE_MISSION_SCENE_JF         = 131057,
+
+    SPELL_WOUNDED_HEALING_TRACKER = 119550,
+    SPELL_PERMANENT_FEIGN_DEATH   = 130865,
+    SPELL_WOUNDED                 = 130851,
+    SPELL_TERRIBLY_WOUNDED        = 130852,
+    SPELL_CRITICALLY_WOUNDED      = 130854,
+    SPELL_MORTALLY_WOUNDED        = 130855,
 };
 
 // AT_ID: 8514
@@ -65,6 +80,122 @@ public:
             player->CastSpell(player, SPELL_THE_MISSION_SCENE_JF, true);
         return false;
     };
+};
+
+class npc_wounded_pilot : public CreatureScript
+{
+    public:
+        npc_wounded_pilot() : CreatureScript("npc_wounded_pilot") { }
+
+        struct npc_wounded_pilotAI : public ScriptedAI
+        {
+            npc_wounded_pilotAI(Creature* creature) : ScriptedAI(creature) { }
+
+            EventMap events;
+
+            void Reset() override
+            {
+                me->AddAura(SPELL_WOUNDED_HEALING_TRACKER, me);
+                me->AddAura(SPELL_PERMANENT_FEIGN_DEATH, me);
+
+                me->SetFlag(UNIT_FIELD_FLAGS, UNIT_FLAG2_FEIGN_DEATH);
+                me->SetFlag(UNIT_FIELD_FLAGS, UNIT_NPC_FLAG_SPELLCLICK);
+                events.Reset();
+
+                uint32 delay = 0;
+                switch (me->GetEntry())
+                {
+                    case NPC_WOUNDED_PILOT:
+                        me->CastSpell(me, SPELL_WOUNDED);
+                            AddTimedDelayedOperation(20000 * AsUnderlyingType(IN_MILLISECONDS), [this]() -> void 
+                            { 
+                                for (uint8 i = 0; i < 3; i++)
+                                me->DealDamage(me, me->CountPctFromMaxHealth(i == 2 ? 26 : 25)); 
+                            });
+                        break;
+                    case NPC_TERRIBLY_WOUNDED_PILOT:
+                        me->CastSpell(me, SPELL_TERRIBLY_WOUNDED);
+                            AddTimedDelayedOperation(12000 * AsUnderlyingType(IN_MILLISECONDS), [this]() -> void  
+                            { 
+                                for (uint8 i = 0; i < 5; i++)
+                                me->DealDamage(me, me->CountPctFromMaxHealth(i == 4 ? 11 : 10)); 
+                            });
+                        break;
+                    case NPC_CRITICALLY_WOUNDED_PILOT:
+                        me->CastSpell(me, SPELL_CRITICALLY_WOUNDED);
+                            AddTimedDelayedOperation(12000 * AsUnderlyingType(IN_MILLISECONDS), [this]() -> void  
+                            { 
+                                for (uint8 i = 0; i < 5; i++)
+                                me->DealDamage(me, me->CountPctFromMaxHealth(i == 4 ? 6 : 5)); 
+                            });
+                        break;
+                    case NPC_MORTALLY_WOUNDED_PILOT:
+                        me->CastSpell(me, SPELL_MORTALLY_WOUNDED);
+                        AddTimedDelayedOperation(20000 * AsUnderlyingType(IN_MILLISECONDS), [this]() -> void   
+                        { 
+                            me->DealDamage(me, me->CountPctFromMaxHealth(1)); 
+                        });
+                        break;
+                }
+            }
+
+            void HealReceived(Unit* healer, uint32& heal) override
+            {
+                if (healer->GetTypeId() == TYPEID_PLAYER)
+                {
+                    if (healer->ToPlayer()->GetQuestStatus(QUEST_CRITICAL_CONDITION) != QUEST_STATUS_INCOMPLETE)
+                    {
+                        heal = 0;
+                        return;
+                    }
+
+                    if (me->HealthAbovePctHealed(100, heal) && me->GetHealth() < me->GetMaxHealth())
+                    {
+                        healer->ToPlayer()->KilledMonsterCredit(NPC_KILLCREDIT_CPR);
+
+                        me->RemoveAllAuras();
+                        me->RemoveFlag(UNIT_FIELD_FLAGS, UNIT_FLAG2_FEIGN_DEATH);
+                        me->RemoveFlag(UNIT_FIELD_FLAGS, UNIT_NPC_FLAG_SPELLCLICK);
+                        me->AI()->Talk(0, healer);
+
+                        uint32 delay = 0;
+                        events.Reset();
+                        events.ScheduleEvent(EVENT_MOVE_AND_DESPAWN, 5000);
+                    }
+                }
+            }
+
+        void UpdateAI(uint32 diff) override
+        {
+            events.Update(diff);
+
+            while (uint32 eventId = events.ExecuteEvent())
+            {
+                switch (eventId)
+                {
+                    case EVENT_MOVE_AND_DESPAWN:
+                    {
+                        Position pos = me->GetRandomNearPosition(15.0f);
+                        me->GetMotionMaster()->MovePoint(0, pos, true);
+                        break;
+                    }
+                    default:
+                        break;
+                }
+            }
+        }
+
+        void MovementInform(uint32 type, uint32 pointId) override
+        {
+            if (type == POINT_MOTION_TYPE && pointId == 0)
+                me->DespawnOrUnsummon(3000);
+        }
+    };
+
+        CreatureAI* GetAI(Creature* creature) const override
+        {
+            return new npc_wounded_pilotAI(creature);
+        }
 };
 
 // Shadow of Doubt - 57389
