@@ -33,9 +33,19 @@
 #define GOSSIP_CHOICE_2 "Let's see which one of us is the better student. I challenge you to a duel !"
 #define GOSSIP_CHOICE_1 "Challenge the Patriarch."
 
+enum JadeForestNPCs
+{
+    NPC_WOUNDED_PILOT                  = 61492,
+    NPC_TERRIBLY_WOUNDED_PILOT         = 66564,
+    NPC_CRITICALLY_WOUNDED_PILOT       = 66565,
+    NPC_MORTALLY_WOUNDED_PILOT         = 66567,
+    NPC_KILLCREDIT_CPR                 = 54929,
+};
+
 enum JadeForestQuests
 {
 	QUEST_THE_MISSION 		           = 29548,
+    QUEST_CRITICAL_CONDITION           = 29552,
 };
 
 enum JadeForestSpells
