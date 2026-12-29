@@ -1,7 +1,5 @@
 /*
- * Copyright (C) 2017-2018 AshamaneProject <https://github.com/AshamaneProject>
- * Copyright (C) 2008-2017 TrinityCore <http://www.trinitycore.org/>
- * Copyright (C) 2025-2026 LegionEmulationProject <https://github.com/LegionEmulationProject>
+ * This file is part of the The Legion Emulation Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -17,14 +15,11 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-// This is where scripts' loading functions should be declared:
-
-// The name of this function should match:
-// void Add${NameOfDirectory}Scripts()
-
-void AddSC_scenario_broken_shore();
-
-void AddScenariosScripts()
+ // Blades of The Fallen Prince
+enum BladesScenes
 {
-    AddSC_scenario_broken_shore();
-}
+    SPELL_SCENE_THE_BLADES_OF_THE_FALLEN_PRINCE 						= 190789,
+    SPELL_THE_BLADES_OF_THE_FALLEN_PRICE_SCENE_END                      = 190794,
+};
+
+// The Frozen Flame

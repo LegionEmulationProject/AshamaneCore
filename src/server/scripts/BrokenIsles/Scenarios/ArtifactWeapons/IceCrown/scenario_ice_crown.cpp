@@ -1,7 +1,5 @@
 /*
- * Copyright (C) 2017-2018 AshamaneProject <https://github.com/AshamaneProject>
- * Copyright (C) 2008-2017 TrinityCore <http://www.trinitycore.org/>
- * Copyright (C) 2025-2026 LegionEmulationProject <https://github.com/LegionEmulationProject>
+ * This file is part of the The Legion Emulation Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -26,20 +24,20 @@
 #include "PhasingHandler.h"
 #include "Player.h"
 #include "ScriptMgr.h"
-#include "scenario_blades_of_the_fallen_prince.h"
+#include "scenario_ice_crown.h"
 #include "SceneMgr.h"
 #include "CombatAI.h"
 #include "TemporarySummon.h"
 #include "Unit.h"
 
-class scenario_blades_of_the_fallen_prince : public InstanceMapScript
+class scenario_ice_crown : public InstanceMapScript
 {
 public:
-    scenario_blades_of_the_fallen_prince() : InstanceMapScript("scenario_blades_of_the_fallen_prince",  1480) { }
+    scenario_ice_crown() : InstanceMapScript("scenario_ice_crown",  1480) { }
 
-    struct scenario_blades_of_the_fallen_prince_InstanceMapScript : public InstanceScript
+    struct scenario_ice_crown_InstanceMapScript : public InstanceScript
     {
-        scenario_blades_of_the_fallen_prince_InstanceMapScript(InstanceMap* map) : InstanceScript(map)
+        scenario_ice_crown_InstanceMapScript(InstanceMap* map) : InstanceScript(map)
         {
         }
 
@@ -51,13 +49,13 @@ public:
         {
             if (!player->GetScenario())
                 return;
-
-            player->CastSpell(player, SPELL_SCENE_THE_BLADES_OF_THE_FALLEN_PRINCE, true);
+            if (player->getClass() == CLASS_DEATH_KNIGHT)
+                player->CastSpell(player, SPELL_SCENE_THE_BLADES_OF_THE_FALLEN_PRINCE, true);
         }
     };
 
     InstanceScript* GetInstanceScript(InstanceMap* map) const override
     {
-        return new scenario_blades_of_the_fallen_prince_InstanceMapScript(map);
+        return new scenario_ice_crown_InstanceMapScript(map);
     }
 };
