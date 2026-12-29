@@ -55,6 +55,6 @@ enum DeathKnightHallSpells
     SPELL_WEAPONS_OF_LEGEND_PLAYER_CHOICE = 199985,
 };
 
-void AddSC_class_hall_dk()
+void AddSC_zone_orderhall_dk()
 {
 }

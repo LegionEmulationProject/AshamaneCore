@@ -1017,7 +1017,7 @@ struct npc_class_hall_warrior_aerylia : public ScriptedAI
     }
 };
 
-void AddSC_class_hall_warrior()
+void AddSC_zone_orderhall_warrior()
 {
     // TrinityCore
     RegisterCreatureAI(npc_danica_the_reclaimer);

@@ -30,6 +30,6 @@ enum RogueHallPlayerChoice
     PLAYER_CHOICE_ROGE_SELECTION = 262,
 };
 
-void AddSC_class_hall_rogue()
+void AddSC_zone_orderhall_rogue()
 {
 }
