@@ -53,6 +53,9 @@ enum DeathKnightHallPlayerChoice
 enum DeathKnightHallSpells
 {
     SPELL_WEAPONS_OF_LEGEND_PLAYER_CHOICE = 199985,
+    SPELL_FROST                           = 200078,
+    SPELL_AN_AUDIENCE_WITH_THE_KING       = 186935,
+    SPELL_SUMMON_DEATH_GATE               = 190089,
 };
 
 void AddSC_zone_orderhall_dk()
