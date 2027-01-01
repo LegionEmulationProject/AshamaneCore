@@ -1,0 +1,3 @@
+DELETE FROM `creature_text` WHERE `CreatureID`=101441;
+INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Language`, `Probability`, `Emote`, `Duration`, `Sound`, `BroadcastTextId`, `TextRange`, `comment`) VALUES
+(101441, 0, 0, 'Headed down to the Broken Shore, eh? I know right where you need to go, Zeomus here will get ya there.', 12, 0, 100, 0, 0, 0, 0, 0, 'Duke Lankral to Player');
