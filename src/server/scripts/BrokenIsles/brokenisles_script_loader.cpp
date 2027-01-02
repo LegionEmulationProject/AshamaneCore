@@ -176,7 +176,8 @@ void AddSC_tomb_of_sargeras();
 void AddSC_instance_tomb_of_sargeras();
 
 // Scenarios
-void AddSC_scenario_broken_shore();
+void AddSC_instance_broken_shore();
+void AddSC_instance_ice_crown();
 
 // The name of this function should match:
 // void Add${NameOfDirectory}Scripts()
@@ -340,5 +341,6 @@ void AddBrokenIslesScripts()
     AddSC_instance_tomb_of_sargeras();
 
     // Scenarios
-    AddSC_scenario_broken_shore();
+    AddSC_instance_broken_shore();
+    AddSC_instance_ice_crown();
 }

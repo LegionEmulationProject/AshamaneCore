@@ -59,7 +59,7 @@ public:
     }
 };
 
-void AddSC_scenario_broken_shore()
+void AddSC_instance_broken_shore()
 {
     new instance_broken_shore_scenario();
 }

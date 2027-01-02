@@ -30,14 +30,14 @@
 #include "TemporarySummon.h"
 #include "Unit.h"
 
-class scenario_ice_crown : public InstanceMapScript
+class instance_ice_crown_scenario : public InstanceMapScript
 {
 public:
-    scenario_ice_crown() : InstanceMapScript("scenario_ice_crown",  1480) { }
+    instance_ice_crown_scenario() : InstanceMapScript("instance_ice_crown_scenario",  1480) { }
 
-    struct scenario_ice_crown_InstanceMapScript : public InstanceScript
+    struct instance_ice_crown_scenario_InstanceMapScript : public InstanceScript
     {
-        scenario_ice_crown_InstanceMapScript(InstanceMap* map) : InstanceScript(map)
+        instance_ice_crown_scenario_InstanceMapScript(InstanceMap* map) : InstanceScript(map)
         {
         }
 
@@ -56,6 +56,11 @@ public:
 
     InstanceScript* GetInstanceScript(InstanceMap* map) const override
     {
-        return new scenario_ice_crown_InstanceMapScript(map);
+        return new instance_ice_crown_scenario_InstanceMapScript(map);
     }
 };
+
+void AddSC_instance_ice_crown()
+{
+    new instance_ice_crown_scenario();
+}
